@@ -14,3 +14,11 @@ include:
 
 header:
   nav: main
+
+defaults:
+  - scope:
+      path: "_pages"
+      type: pages
+    values:
+      sidebar:
+        nav: docs
