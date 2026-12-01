@@ -9,7 +9,10 @@ sidebar:
 Như tiêu đề, trang này sẽ viết về Pages/Blocks của Database
 
 # Pages/Blocks là gì?
-Khi thao tác trên database, mỗi khi bạn ghi 
+Tưởng tượng bạn có một cuốn sổ danh bạ điện thoại, trong cuốn sổ đó bạn ghi mỗi dòng gồm tên: số điện thoại. Thì khi bạn muốn gọi điện cho một ai đó, bạn cần dò tìm Số điện thoại trong cuốn sổ đó. Bạn sẽ phải lật từng Trang để dò tìm Số điện thoại trong đó. Trong mỗi Trang có thể có một hoặc nhiều Số điện thoại, bạn phải dò trong một trang đó để tìm ra số điện thoại mình mong muốn. Nghĩa là, bạn phải tương tác với một Trang để tìm ra một Số điện thoại.
+
+Thì trong Database cũng vậy, mỗi Record ở đây bạn có thể xem nó tương tự như một Số điện thoại, khi bạn ghi hay bạn dò tìm một Record, bạn đều phải tương tác với một Trang (Page). Một số Database sẽ gọi khác đi như là Block, nhưng về mặt ý nghĩa thì tương tự.
 
 Thí dụ:
-- 
+- Page của Postgresql, SQL Server.
+- Block của Oracle, AWS Redshift.
