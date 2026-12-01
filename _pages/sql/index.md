@@ -8,6 +8,6 @@ sidebar:
 
 # SQL Learning
 
-Đây là nơi mình lưu trữ các kiến thức về SQL.
+This is where I saved my knowledge about SQL
 
 ## Topics
