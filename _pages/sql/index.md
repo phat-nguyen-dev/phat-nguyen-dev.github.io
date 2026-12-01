@@ -6,8 +6,4 @@ sidebar:
   nav: docs
 ---
 
-# SQL Learning
-
-This is where I saved my knowledge about SQL
-
-## Topics
+Tạo ra cho có trước, chưa biết thêm gì, bạn nên xem các trang khác
