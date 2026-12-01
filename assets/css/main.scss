@@ -1,0 +1,23 @@
+/* Increase content width */
+#main {
+  max-width: 1600px;
+}
+
+.page {
+  width: 100%;
+}
+
+.page__content {
+  width: 100%;
+}
+
+/* Adjust page layout */
+#main {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.sidebar {
+  margin-left: 0;
+  padding-left: 0;
+}
