@@ -4,3 +4,12 @@ main:
 
   - title: "About"
     url: /about/
+
+docs:
+  - title: "SQL"
+    children:
+      - title: "SQL Overview"
+        url: /sql/
+        
+      - title: "Pages/Blocks"
+        url: /sql/pages-blocks
