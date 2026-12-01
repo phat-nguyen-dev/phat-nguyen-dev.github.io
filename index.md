@@ -1,1 +1,5 @@
-# Hello this is my site
+---
+title: Hello this is my site
+layout: home
+---
+
