@@ -1,0 +1,10 @@
+remote_theme: mmistakes/minimal-mistakes
+
+minimal_mistakes_skin: "dark"
+
+title: "My Personal Website"
+name: "Phat Nguyen Tan"
+description: "My personal website"
+
+plugins:
+  - jekyll-include-cache
