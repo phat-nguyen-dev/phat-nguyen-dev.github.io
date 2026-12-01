@@ -13,6 +13,9 @@ Tưởng tượng bạn có một cuốn sổ danh bạ điện thoại, trong c
 
 Thì trong Database cũng vậy, mỗi Record ở đây bạn có thể xem nó tương tự như một Số điện thoại, khi bạn ghi hay bạn dò tìm một Record, bạn đều phải tương tác với một Trang (Page). Một số Database sẽ gọi khác đi như là Block, nhưng về mặt ý nghĩa thì tương tự.
 
+Tuỳ thuộc vào Database là OLTP hay OLAP mà có độ lớn nhỏ khác nhau. Thường OLAP sẽ có Page/Block kích thước mặc định lớn hơn.
+
 Thí dụ:
-- Page của Postgresql, SQL Server.
-- Block của Oracle, AWS Redshift.
+- Một Page mặc định của PostgreSQL, SQL Server sẽ có kích thước là 8KB.
+- Một Data Block của Oracle sẽ có kích thước mặc định là 8KB.
+- Một Block của AWS Redshift sẽ có kích thước mặc định là 1MB.
