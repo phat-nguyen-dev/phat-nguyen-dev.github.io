@@ -2,6 +2,9 @@ main:
   - title: "Home"
     url: /
 
+  - title: "SQL"
+    url: /sql/
+
 docs:
   - title: "SQL"
     children:
