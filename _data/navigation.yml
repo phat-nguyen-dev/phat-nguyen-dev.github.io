@@ -2,5 +2,14 @@ main:
   - title: "Home"
     url: /
 
-  - title: "About"
-    url: /about/
+  - title: "SQL"
+    url: /sql/
+
+docs:
+  - title: "SQL"
+    children:
+      - title: "SQL Overview"
+        url: /sql/
+        
+      - title: "Pages/Blocks"
+        url: /sql/sql-pages-blocks
