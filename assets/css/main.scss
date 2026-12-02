@@ -1,0 +1,33 @@
+---
+---
+
+// Phải đặt TRƯỚC @import. Theme mặc định là 1280px.
+// Tăng lên => khung rộng hơn: sidebar sát mép trái hơn, đoạn văn dài ra.
+$max-width: 1700px;
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
+@import "minimal-mistakes";
+
+// ---- Tuỳ chỉnh ----
+
+// Chữ nhỏ lại (theme mặc định 16px, phóng lên tới 22px trên màn hình lớn)
+html {
+  font-size: 15px;
+}
+
+// Đẩy sidebar thêm sang trái
+@include breakpoint($large) {
+  .sidebar {
+    margin-inline-start: -1.5em;
+  }
+}
+
+// Tiêu đề nhóm trong nav (dòng in đậm, viết hoa)
+.sidebar .nav__list .nav__sub-title {
+  font-size: 1.1rem !important;
+}
+
+// Các mục con (link)
+.sidebar .nav__list .nav__items a {
+  font-size: 1.05rem !important;
+}
