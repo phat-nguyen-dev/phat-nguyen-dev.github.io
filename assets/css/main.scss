@@ -31,3 +31,13 @@ html {
 .sidebar .nav__list .nav__items a {
   font-size: 1.05rem !important;
 }
+
+// Bảng markdown: theme mặc định 0.75em nên hơi nhỏ
+.page__content table {
+  font-size: 0.95em;   // 1em = bằng chữ đoạn văn
+
+  th,
+  td {
+    padding: 0.8em 1.5em;   // ô thoáng hơn
+  }
+}

@@ -2,14 +2,22 @@ main:
   - title: "Home"
     url: /
 
-  - title: "SQL"
-    url: /sql/
+  - title: "Database"
+    url: /database/
 
 docs:
-  - title: "SQL"
+  - title: "Database"
     children:
-      - title: "SQL Overview"
-        url: /sql/
+      - title: "Database Overview"
+        url: /database/
         
       - title: "Pages/Blocks"
-        url: /sql/sql-pages-blocks/
+        url: /database/pages-blocks/
+
+  - title: "Data Engineer"
+    children:
+      - title: "Data Engineer Overview"
+        url: /data-engineer/
+
+      - title: "Slowly Changing Dimensions (SCDs)"
+        url: /data-engineer/slowly-changing-dimensions/
