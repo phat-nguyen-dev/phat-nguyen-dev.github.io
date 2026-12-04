@@ -1,6 +1,6 @@
 ---
 title: "Database Pages/Blocks"
-permalink: /database/database-pages-blocks/
+permalink: /database/pages-blocks/
 layout: single
 sidebar:
   nav: docs

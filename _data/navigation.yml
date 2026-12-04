@@ -12,4 +12,12 @@ docs:
         url: /database/
         
       - title: "Pages/Blocks"
-        url: /database/database-pages-blocks/
+        url: /database/pages-blocks/
+
+  - title: "Data Engineer"
+    children:
+      - title: "Data Engineer Overview"
+        url: /data-engineer/
+
+      - title: "Slowly Changing Dimensions (SCDs)"
+        url: /data-engineer/slowly-changing-dimensions/

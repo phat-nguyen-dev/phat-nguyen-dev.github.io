@@ -1,0 +1,68 @@
+---
+title: "Slowly Changing Dimensions (SCDs)"
+permalink: /data-engineer/slowly-changing-dimensions/
+layout: single
+sidebar:
+  nav: docs
+---
+
+Tưởng tượng rằng một công ty du lịch muốn quảng cáo các chuyến đi của mình cho anh An, công ty này cần truy xuất vị trí của anh An trên cơ sở dữ liệu của mình để biết lộ trình di chuyển và xu hướng lựa chọn các địa điểm du lịch của anh ta. Vì thế công ty sẽ cần truy xuất vị trí của anh này ở hiện tại và ở cả quá khứ.
+
+Công ty có thể lấy được bao nhiêu thông tin về vị trí của anh An, phụ thuộc vào cách công ty này áp dụng lưu trữ dữ liệu nơi ở anh này mỗi khi có thay đổi, và đó chính là Slowly Changing Dimensions (SCDs).
+
+# Slowly Changing Dimensions (SCDs) là gì?
+Slowly Changing Dimensions (SCDs) là cách để quản lý sự thay đổi của dữ liệu trong Data Warehouse.
+
+# Các loại SCDs thường thấy
+## SCD type 0: Data cố định
+Đây là những thông tin mà cố định, không thay đổi theo thời gian. Khi tạo bản ghi, bạn sẽ không cập nhật lại chúng.
+
+Thí dụ: ngày tháng năm sinh, quê quán của một người
+
+## SCD type 1: Lưu thông tin mới nhất
+Khi có dữ liệu mới, sẽ ghi đè lên dữ liệu cũ.
+
+Thí dụ: anh An cập nhật nơi ở hiện tại trên hệ thống là Hải Phòng thay cho Hà Nội cũ. Hệ thống xoá thông tin và không lưu lại Hà Nội, ghi nhận thông tin mới Hải Phòng.
+
+## SCD type 2: Tạo record mới mỗi lần cập nhật thông tin
+Khi có dữ liệu mới, sẽ tạo một record mới để lưu lại, không xoá dữ liệu cũ.
+
+Thí dụ: Hệ thống ghi nhận anh An cập nhật thông tin nơi ở hiện tại là Hải Phòng thay cho Hà Nội. Thông tin của anh An được ghi trên hệ thống như sau:
+
+| PersonKey | PersonId | Name | Address   | Start_date | End_date   |
+|-----------|----------|------|-----------|------------|------------|
+| S101      | P001     | An   | Ha Noi    | 2020-01-01 | 2021-01-01 |
+| S102      | P001     | An   | Hai Phong | 2021-01-02 | NULL       |
+
+Thông tin của mỗi người sẽ có thêm các trường metadata như PersonKey (key tự tạo của hệ thống), Start_date và End_date để ghi nhận lại khoảng thời gian phiên bản dữ liệu có hiệu lực.
+
+Trong một số trường hợp, để tiện cho việc xử lý dữ liệu, có thể tạo thêm một trường tên là Current/Active để đánh dấu dữ liệu hiện tại.
+
+## SCD type 3: Chỉ lưu dữ liệu cũ gần nhất
+Khác với SCD type 2 là lưu tất cả lịch sử của dữ liệu, SCD type 3 chỉ tập trung lưu lại dữ liệu cũ gần nhất với thay đổi hiện tại.
+
+Thí dụ: Thông tin của anh An trên hệ thống được lưu như sau
+
+| PersonId | Name | Address   | Old_address |
+|----------|------|-----------|-------------|
+| P001     | An   | Ha Noi    | TPHCM       |
+
+Sau khi cập nhật lại vị trí hiện tại của mình là Hải Phòng, thông tin của anh A trên hệ thống sẽ được lưu như sau:
+
+| PersonId | Name | Address   | Old_address |
+|----------|------|-----------|-------------|
+| P001     | An   | Hai Phong | Ha Noi      |
+
+Hệ thống chỉ lưu vị trí mới nhất và vị trí cũ gần nhất của anh An, lần lượt là Hải Phòng và Hà Nội, vị trí cũ hơn là TPHCM sẽ bị mất.
+
+Dĩ nhiên tuỳ theo nhu cầu của hệ thống, kĩ sư có thể triển khai thêm các cột như Old_address2, Old_address3 để lưu thêm các dữ liệu cũ
+
+Cách triển khai này thì không lưu đầy đủ lịch sử dữ liệu, nhưng hệ thống có thể dễ dàng truy xuất giá trị dữ liệu hiện tại và các giá trị cũ mà không cần phải quản lý nhiều bản ghi.
+
+---
+
+Cảm ơn bạn đã đọc đến cuối bài viết. Hẹn gặp lại trong những bài viết tiếp theo!
+
+Nguồn mà mình sử dụng để tham khảo:
+
+["Slowly Changing Dimensions (SCD) | Types 0, 1, 2, 3, 4 Explained with Real Examples"](https://youtu.be/1JswR_4XUdU?si=D85GZms0JDkNeLG1)
