@@ -65,4 +65,4 @@ Cảm ơn bạn đã đọc đến cuối bài viết. Hẹn gặp lại trong n
 
 Nguồn mà mình sử dụng để tham khảo:
 
-["Slowly Changing Dimensions (SCD) | Types 0, 1, 2, 3, 4 Explained with Real Examples"](https://youtu.be/1JswR_4XUdU?si=D85GZms0JDkNeLG1)
+[Slowly Changing Dimensions (SCD) | Types 0, 1, 2, 3, 4 Explained with Real Examples](https://youtu.be/1JswR_4XUdU?si=D85GZms0JDkNeLG1)
