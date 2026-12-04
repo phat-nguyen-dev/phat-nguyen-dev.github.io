@@ -28,4 +28,36 @@ Thí dụ:
 - Một Block của AWS Redshift sẽ có kích thước mặc định là 1MB.
 
 
-# 2. Một Page/Block trông như nào?
+<!--
+Page cuối cùng sẽ như này
+01 · Concept
+Page/Block là gì?
+- Page và block là gì?
+- Vì sao database không đọc/ghi từng record mà thường tổ chức I/O theo page/block?
+- Page size là gì?
+- Page, block, extent, segment khác nhau như thế nào?
+
+
+02 · Internal structure
+Page/Block bên trong trông như thế nào?
+- Một page thường có những thành phần nào?
+- Page header, data area, slot directory...
+- Heap page, index page, overflow page...
+- Cấu trúc page khác nhau giữa các database ra sao?
+
+
+03 · Database exploration
+Khám phá Page/Block trên từng database
+- PostgreSQL: heap page, index page.
+- MySQL/InnoDB: index page, clustered index, secondary index.
+- SQL Server: data page, index page.
+- Oracle: data block.
+
+
+04 · Hands-on
+Dùng query để soi Page/Block
+- Query hoặc system view nào để xem page/block?
+- Xem page metadata.
+- Xem page chứa record nào.
+- Thử insert/update/delete rồi quan sát page thay đổi thế nào.
+-->
