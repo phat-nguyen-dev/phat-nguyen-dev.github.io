@@ -41,3 +41,11 @@ html {
     padding: 0.8em 1.5em;   // ô thoáng hơn
   }
 }
+
+// Bỏ đường kẻ ở tất cả tiêu đề
+.page__content {
+  h1, h2, h3, h4, h5, h6 {
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+  }
+}

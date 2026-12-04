@@ -13,18 +13,18 @@ Công ty có thể lấy được bao nhiêu thông tin về vị trí của anh
 # Slowly Changing Dimensions (SCDs) là gì?
 Slowly Changing Dimensions (SCDs) là cách để quản lý sự thay đổi của dữ liệu trong Data Warehouse.
 
-# Các loại SCDs thường thấy
-## SCD type 0: Data cố định
+# Các loại SCDs thông dụng
+## 1. SCD type 0: Data cố định
 Đây là những thông tin mà cố định, không thay đổi theo thời gian. Khi tạo bản ghi, bạn sẽ không cập nhật lại chúng.
 
 Thí dụ: ngày tháng năm sinh, quê quán của một người
 
-## SCD type 1: Lưu thông tin mới nhất
+## 2. SCD type 1: Lưu thông tin mới nhất
 Khi có dữ liệu mới, sẽ ghi đè lên dữ liệu cũ.
 
 Thí dụ: anh An cập nhật nơi ở hiện tại trên hệ thống là Hải Phòng thay cho Hà Nội cũ. Hệ thống xoá thông tin và không lưu lại Hà Nội, ghi nhận thông tin mới Hải Phòng.
 
-## SCD type 2: Tạo record mới mỗi lần cập nhật thông tin
+## 3. SCD type 2: Tạo record mới mỗi lần cập nhật thông tin
 Khi có dữ liệu mới, sẽ tạo một record mới để lưu lại, không xoá dữ liệu cũ.
 
 Thí dụ: Hệ thống ghi nhận anh An cập nhật thông tin nơi ở hiện tại là Hải Phòng thay cho Hà Nội. Thông tin của anh An được ghi trên hệ thống như sau:
@@ -38,7 +38,7 @@ Thông tin của mỗi người sẽ có thêm các trường metadata như Pers
 
 Trong một số trường hợp, để tiện cho việc xử lý dữ liệu, có thể tạo thêm một trường tên là Current/Active để đánh dấu dữ liệu hiện tại.
 
-## SCD type 3: Chỉ lưu dữ liệu cũ gần nhất
+## 4. SCD type 3: Chỉ lưu dữ liệu cũ gần nhất
 Khác với SCD type 2 là lưu tất cả lịch sử của dữ liệu, SCD type 3 chỉ tập trung lưu lại dữ liệu cũ gần nhất với thay đổi hiện tại.
 
 Thí dụ: Thông tin của anh An trên hệ thống được lưu như sau
