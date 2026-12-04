@@ -1,6 +1,6 @@
 ---
-title: "SQL Pages/Blocks"
-permalink: /sql/sql-pages-blocks/
+title: "Database Pages/Blocks"
+permalink: /database/database-pages-blocks/
 layout: single
 sidebar:
   nav: docs
