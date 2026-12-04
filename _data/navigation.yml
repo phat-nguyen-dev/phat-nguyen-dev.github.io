@@ -5,6 +5,9 @@ main:
   - title: "Database"
     url: /database/
 
+  - title: "Data Engineer"
+    url: /data-engineer/
+    
 docs:
   - title: "Database"
     children:
