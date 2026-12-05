@@ -1,5 +1,8 @@
 ---
 title: "Slowly Changing Dimensions (SCDs)"
+date: 2026-12-04
+last_modified_at:
+show_date: true
 permalink: /data-engineer/slowly-changing-dimensions/
 layout: single
 sidebar:

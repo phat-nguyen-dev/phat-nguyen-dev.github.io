@@ -49,3 +49,30 @@ html {
     padding-bottom: 0 !important;
   }
 }
+
+// Hover vào link thì hiện đường dẫn
+.page__content a[href]:not(.btn):not(.header-link) {
+  position: relative;
+
+  &:hover::after {
+    content: attr(href);
+    position: absolute;
+    left: 0;
+    bottom: 100%;           // nằm ngay phía trên link
+    z-index: 100;
+
+    padding: 0.3em 0.6em;
+    background: #000;
+    color: #fff;
+    border-radius: 4px;
+
+    font-size: 0.75rem;
+    font-weight: normal;
+    line-height: 1.4;
+    white-space: nowrap;
+    max-width: 400px;
+    overflow: hidden;
+    text-overflow: ellipsis; // link quá dài thì hiện ...
+    pointer-events: none;
+  }
+}

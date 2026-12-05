@@ -1,5 +1,8 @@
 ---
 title: "Database Pages/Blocks"
+date: 2026-12-01
+last_modified_at:
+show_date: true
 permalink: /database/pages-blocks/
 layout: single
 sidebar:
