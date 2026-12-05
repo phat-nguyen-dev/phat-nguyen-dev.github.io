@@ -11,7 +11,7 @@ main:
 docs:
   - title: "Database"
     children:
-      - title: "Database Overview"
+      - title: "Overview"
         url: /database/
         
       - title: "Pages/Blocks"
@@ -19,7 +19,7 @@ docs:
 
   - title: "Data Engineer"
     children:
-      - title: "Data Engineer Overview"
+      - title: "Overview"
         url: /data-engineer/
 
       - title: "Slowly Changing Dimensions (SCDs)"
