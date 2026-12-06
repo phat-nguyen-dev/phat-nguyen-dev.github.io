@@ -9,13 +9,13 @@ main:
     url: /data-engineer/
     
 docs:
-  - title: "Database"
-    children:
-      - title: "Overview"
-        url: /database/
+  # - title: "Database"
+  #   children:
+  #     - title: "Overview"
+  #       url: /database/
         
-      - title: "Pages/Blocks"
-        url: /database/pages-blocks/
+  #     - title: "Pages/Blocks"
+  #       url: /database/pages-blocks/
 
   - title: "Data Engineer"
     children:
