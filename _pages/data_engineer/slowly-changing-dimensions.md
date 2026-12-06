@@ -1,7 +1,7 @@
 ---
 title: "Slowly Changing Dimensions (SCDs)"
 date: 2026-12-04
-last_modified_at:
+last_modified_at: 2026-12-05
 show_date: true
 permalink: /data-engineer/slowly-changing-dimensions/
 layout: single
@@ -18,14 +18,21 @@ Slowly Changing Dimensions (SCDs) là cách để quản lý sự thay đổi c�
 
 # Các loại SCDs thông dụng
 ## 1. SCD type 0: Data cố định
-Đây là những thông tin mà cố định, không thay đổi theo thời gian. Khi tạo bản ghi, bạn sẽ không cập nhật lại chúng.
+Đây là những dữ liệu cố định, không thay đổi theo thời gian. Khi tạo bản ghi, bạn sẽ không cập nhật lại chúng.
 
-Thí dụ: ngày tháng năm sinh, quê quán của một người
+Thí dụ: ngày tháng năm sinh, quê quán của một người.
 
 ## 2. SCD type 1: Lưu thông tin mới nhất
 Khi có dữ liệu mới, sẽ ghi đè lên dữ liệu cũ.
 
 Thí dụ: anh An cập nhật nơi ở hiện tại trên hệ thống là Hải Phòng thay cho Hà Nội cũ. Hệ thống xoá thông tin và không lưu lại Hà Nội, ghi nhận thông tin mới Hải Phòng.
+
+Một số trường hợp dùng SCD type 1:
+- Sửa lỗi đánh máy (Han Noi -> Ha Noi)
+- Dữ liệu không cần truy xuất lịch sử
+
+Trade off khi sử dụng SCD type 1:
+- Không có thông tin lịch sử thay đổi của dữ liệu
 
 ## 3. SCD type 2: Tạo record mới mỗi lần cập nhật thông tin
 Khi có dữ liệu mới, sẽ tạo một record mới để lưu lại, không xoá dữ liệu cũ.
@@ -39,7 +46,15 @@ Thí dụ: Hệ thống ghi nhận anh An cập nhật thông tin nơi ở hiệ
 
 Thông tin của mỗi người sẽ có thêm các trường metadata như PersonKey (key tự tạo của hệ thống), Start_date và End_date để ghi nhận lại khoảng thời gian phiên bản dữ liệu có hiệu lực.
 
-Trong một số trường hợp, để tiện cho việc xử lý dữ liệu, có thể tạo thêm một trường tên là Current/Active để đánh dấu dữ liệu hiện tại.
+Trong một số trường hợp, để tiện cho việc xử lý dữ liệu, có thể tạo thêm một trường tên là Is_current để đánh dấu phiên bản dữ liệu hiện tại.
+
+Một số trường hợp sử dụng SCD type 2:
+- Truy xuất toàn bộ lịch sử thay đổi của dữ liệu để làm báo cáo (thí dụ: doanh thu công ty qua từng năm)
+
+Trade off khi sử dụng SCD type 2:
+- Quản lý nhiều bản ghi.
+- Thiết kế phức tạp.
+- Phải chú ý đến phiên bản dữ liệu khi query.
 
 ## 4. SCD type 3: Chỉ lưu dữ liệu cũ gần nhất
 Khác với SCD type 2 là lưu tất cả lịch sử của dữ liệu, SCD type 3 chỉ tập trung lưu lại dữ liệu cũ gần nhất với thay đổi hiện tại.
@@ -60,7 +75,12 @@ Hệ thống chỉ lưu vị trí mới nhất và vị trí cũ gần nhất c�
 
 Dĩ nhiên tuỳ theo nhu cầu của hệ thống, kĩ sư có thể triển khai thêm các cột như Old_address2, Old_address3 để lưu thêm các dữ liệu cũ
 
-Cách triển khai này thì không lưu đầy đủ lịch sử dữ liệu, nhưng hệ thống có thể dễ dàng truy xuất giá trị dữ liệu hiện tại và các giá trị cũ mà không cần phải quản lý nhiều bản ghi.
+Sử dụng SCD type 3 khi:
+- Dữ liệu không thay đổi nhiều theo thời gian.
+- Dữ liệu chỉ cần truy xuất lịch sử các phiên bản gần đây.
+
+Trade off khi sử dụng SCD type 3:
+- Không có toàn bộ lịch sử thay đổi của dữ liệu.
 
 ---
 
