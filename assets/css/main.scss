@@ -10,7 +10,7 @@ $max-width: 1700px;
 
 // ---- Tuỳ chỉnh ----
 
-// Chữ nhỏ lại (theme mặc định 16px, phóng lên tới 22px trên màn hình lớn)
+// Tuỳ chỉnh font chữ
 html {
   font-size: 15px;
 }
@@ -23,57 +23,65 @@ html {
   }
 }
 
-// Tiêu đề nhóm trong nav (dòng in đậm, viết hoa)
-.sidebar .nav__list .nav__sub-title {
-  font-size: 1.1rem !important;
-}
+.sidebar {
+  .nav__list {
+    .nav__sub-title {
+      // Tiêu đề nhóm trong nav (dòng in đậm, viết hoa)
+      font-size: 0.9rem !important;
+    }
 
-// Các mục con (link)
-.sidebar .nav__list .nav__items a {
-  font-size: 1.05rem !important;
-}
+    .nav__items {
+      // Các mục con (link)
+      a {
+        font-size: 0.85rem !important;
+      }
 
-// Bảng markdown: theme mặc định 0.75em nên hơi nhỏ
-.page__content table {
-  font-size: 0.95em;   // 1em = bằng chữ đoạn văn
-
-  th,
-  td {
-    padding: 0.8em 1.5em;   // ô thoáng hơn
+      // Khoảng cách giữa các mục con <li>
+      li {
+        margin: 0.7em 0;
+      }
+    }
   }
 }
 
-// Bỏ đường kẻ ở tất cả tiêu đề
 .page__content {
+  // Tuỳ chỉnh table
+  table {
+    font-size: 0.95em;
+    th, td {
+      padding: 0.8em 1.5em;
+    }
+  }
+
+  // Bỏ đường kẻ ở tất cả tiêu đề
   h1, h2, h3, h4, h5, h6 {
     border-bottom: none !important;
     padding-bottom: 0 !important;
   }
-}
 
-// Hover vào link thì hiện đường dẫn
-.page__content a[href]:not(.btn):not(.header-link) {
-  position: relative;
+  // Hover vào link thì hiện đường dẫn
+  a[href]:not(.btn):not(.header-link) {
+    position: relative;
+    &:hover::after {
+      content: attr(href);
+      position: absolute;
+      left: 0;
+      bottom: 100%;           // nằm ngay phía trên link
+      z-index: 100;
 
-  &:hover::after {
-    content: attr(href);
-    position: absolute;
-    left: 0;
-    bottom: 100%;           // nằm ngay phía trên link
-    z-index: 100;
+      padding: 0.3em 0.6em;
+      background: #000;
+      color: #fff;
+      border-radius: 4px;
 
-    padding: 0.3em 0.6em;
-    background: #000;
-    color: #fff;
-    border-radius: 4px;
-
-    font-size: 0.75rem;
-    font-weight: normal;
-    line-height: 1.4;
-    white-space: nowrap;
-    max-width: 400px;
-    overflow: hidden;
-    text-overflow: ellipsis; // link quá dài thì hiện ...
-    pointer-events: none;
+      font-size: 0.75rem;
+      font-weight: normal;
+      line-height: 1.4;
+      white-space: nowrap;
+      max-width: 400px;
+      overflow: hidden;
+      text-overflow: ellipsis; // link quá dài thì hiện ...
+      pointer-events: none;
+    }
   }
 }
