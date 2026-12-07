@@ -18,7 +18,8 @@ html {
 // Đẩy sidebar thêm sang trái
 @include breakpoint($large) {
   .sidebar {
-    margin-inline-start: -1.5em;
+    margin-inline-start: 0;
+    padding-inline-start: 1em;
   }
 }
 
