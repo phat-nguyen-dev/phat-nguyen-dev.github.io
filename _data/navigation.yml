@@ -5,8 +5,8 @@ main:
   - title: "Database"
     url: /database/
 
-  - title: "Data Engineer"
-    url: /data-engineer/
+  - title: "Data Warehouse"
+    url: /data-warehouse/
     
 docs:
   # - title: "Database"
@@ -17,10 +17,10 @@ docs:
   #     - title: "Pages/Blocks"
   #       url: /database/pages-blocks/
 
-  - title: "Data Engineer"
+  - title: "Data Warehouse"
     children:
       - title: "Overview"
-        url: /data-engineer/
+        url: /data-warehouse/
 
       - title: "Slowly Changing Dimensions (SCDs)"
-        url: /data-engineer/slowly-changing-dimensions/
+        url: /data-warehouse/slowly-changing-dimensions/
