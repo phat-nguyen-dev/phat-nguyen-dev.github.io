@@ -22,7 +22,8 @@ docs:
       - title: "Overview"
         url: /data-warehouse/
 
-      - title: "Facts, Dimensions và 4 Bước thiết kế các bảng nghiệp vụ"
+      - title: "Fact, Dimension Table, Star Schema và 4 bước thiết kế mô hình dữ liệu đa chiều"
+        url: /data-warehouse/fact-dimension/
 
       - title: "Slowly Changing Dimensions (SCDs)"
         url: /data-warehouse/slowly-changing-dimensions/
