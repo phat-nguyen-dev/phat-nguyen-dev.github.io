@@ -2,8 +2,8 @@ main:
   - title: "Home"
     url: /
 
-  - title: "Database"
-    url: /database/
+  # - title: "Database"
+  #   url: /database/
 
   - title: "Data Warehouse"
     url: /data-warehouse/
@@ -21,6 +21,8 @@ docs:
     children:
       - title: "Overview"
         url: /data-warehouse/
+
+      - title: "Facts, Dimensions và 4 Bước thiết kế các bảng nghiệp vụ"
 
       - title: "Slowly Changing Dimensions (SCDs)"
         url: /data-warehouse/slowly-changing-dimensions/

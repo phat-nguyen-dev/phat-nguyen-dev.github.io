@@ -24,24 +24,65 @@ html {
 }
 
 .sidebar {
+  opacity: 1; // không làm mờ sidebar
+
   .nav__list {
-    .nav__sub-title {
-      // Tiêu đề nhóm trong nav (dòng in đậm, viết hoa)
-      font-size: 0.9rem !important;
+    // Ô bao quanh mỗi mục lớn
+    .nav__items > li {
+      margin: 0 0 1.2em;
+      border: 1px solid #c5c9ce;
+      border-radius: 8px;
+      overflow: hidden;
     }
 
-    .nav__items {
-      // Các mục con (link)
-      a {
-        font-size: 0.85rem !important;
-      }
+    // Tiêu đề mục lớn: nền đậm, chữ trắng
+    .nav__sub-title {
+      display: block;
+      margin: 0;
+      padding: 0.7em 0.9em;
+      font-size: 0.9rem !important;
+      color: #fff;
+      background: #52585f;
+      border: none;
+    }
 
-      // Khoảng cách giữa các mục con <li>
-      li {
-        margin: 0.7em 0;
+    // Danh sách bài viết trong ô
+    .nav__items > li > ul {
+      margin: 0;
+      padding: 0;
+
+      > li {
+        margin: 0;
+        padding: 0.6em 0.9em;
+        border: none;
+        border-radius: 0;
+
+        // Chỉ kẻ GIỮA các bài
+        & + li {
+          border-top: 1px solid #e6e8eb;
+        }
+
+        a {
+          font-size: 0.85rem !important;
+        }
       }
     }
   }
+}
+
+// Trang không có date: tiêu đề cách nội dung
+.page__title {
+  margin-bottom: 1.5em !important;
+}
+
+// Trang có date: date nằm sát tiêu đề
+.page__title:has(+ .page__meta) {
+  margin-bottom: 0.3em !important;
+}
+
+// ...và khoảng cách chuyển xuống dưới date
+.page__title + .page__meta {
+  margin-bottom: 1.5em;
 }
 
 .page__content {
